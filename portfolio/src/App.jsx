@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { SiSpringboot, SiFastapi, SiNestjs, SiKotlin, SiTypescript, SiPython } from 'react-icons/si';
+import { SiSpringboot, SiFastapi, SiNestjs, SiAngular, SiReact, SiPostgresql, SiMysql, SiRedis, SiMongodb, SiSqlite, SiApachekafka, SiTailwindcss, SiKotlin, SiTypescript, SiPython } from 'react-icons/si';
 import { FaJava, FaLinkedin, FaInstagram, FaYoutube, FaEnvelope } from 'react-icons/fa';
 
 // Suas fotos: troque os caminhos se quiser
@@ -28,13 +28,17 @@ const SECOES = [['estudos', 'Estudos'], ['projetos', 'Projetos'], ['sobre', 'Sob
 
 const ESTUDOS = [
   ['Faculdade', 'Análise e Desenvolvimento de Sistemas na Estácio (2025–2027).'],
-  ['Bootcamps da DIO', 'Java e Inteligência Artificial com Santander e Itaú.'],
+  ['Engenharia De Software' , 'Estudo avançado em engenharia de software.'],
   ['Projetos práticos', 'Aplico o que estudo usando Git, Clean Code e SOLID.']
 ];
 const ROADMAP = ['Kotlin', 'NestJS', 'Express', 'Linux', 'AWS'];
 
 const LINGUAGENS = [['Java', FaJava], ['Kotlin', SiKotlin], ['TypeScript', SiTypescript], ['Python', SiPython]];
-const FRAMEWORKS = [['Spring Boot', SiSpringboot], ['FastAPI', SiFastapi], ['NestJS', SiNestjs]];
+const FRAMEWORKS = [['Spring Boot', SiSpringboot], ['FastAPI', SiFastapi], ['NestJS', SiNestjs],
+  ['Angular', SiAngular], ['React', SiReact], ['React Native', SiReact]];
+
+const BANCOS = [['PostgreSQL', SiPostgresql], ['MySQL', SiMysql], ['Redis', SiRedis], ['MongoDB', SiMongodb], ['SQLite', SiSqlite]];
+const OUTRAS = [['Kafka', SiApachekafka], ['Tailwind CSS', SiTailwindcss]];
 
 const TRAJETORIA = [
   ['Aos 14 anos', 'Conheci a programação criando no Roblox Studio.'],
@@ -237,6 +241,10 @@ export default function App() {
           <Stack itens={LINGUAGENS} />
           <h3>Frameworks</h3>
           <Stack itens={FRAMEWORKS} />
+          <h3>Bancos de dados</h3>
+          <Stack itens={BANCOS} />
+          <h3>Outras ferramentas</h3>
+          <Stack itens={OUTRAS} />
         </section>
 
         <section id="projetos">
@@ -548,5 +556,11 @@ section { text-align: center; }
 @media (max-width: 400px) {
   .app nav { gap: 0; padding: 5px; }
   .app nav a { padding: 4px 6px; font-size: .8rem; }
+}
+
+/* Grupos com 5 ou mais itens: três por fileira */
+.app .stack:has(li:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 420px) {
+  .app .stack:has(li:nth-child(5)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 `;
