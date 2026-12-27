@@ -68,7 +68,7 @@ const CERTIFICADOS = [
 ];
 
 const CONTATOS = [
-  ['E-mail', 'luizjardel13@gmail.com', 'mailto:luizjardel13@gmail.com', FaEnvelope],
+  ['E-mail', 'luizjardel13@gmail.com', 'mailto:devluizjardel@gmail.com', FaEnvelope],
   ['LinkedIn', 'luiz-jardel', 'https://www.linkedin.com/in/luiz-jardel/', FaLinkedin],
   ['YouTube', '@devjardel', 'https://www.youtube.com/@devjardel', FaYoutube],
   ['Instagram', '@dev.jardel', 'https://www.instagram.com/dev.jardel/', FaInstagram]
