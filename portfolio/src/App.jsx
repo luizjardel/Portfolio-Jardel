@@ -1,815 +1,552 @@
 import { useState, useEffect } from 'react';
-import {
-  SiSpringboot, SiPostgresql, SiMysql, SiDocker, SiGit, SiMongodb,
-  SiJavascript, SiReact, SiTypescript, SiPython, SiAngular,
-  SiTelegram, SiKotlin, SiUbuntu, SiNestjs
-} from 'react-icons/si';
-import {
-  FaJava, FaLinux, FaAws, FaHtml5, FaCss3Alt,
-  FaGithub, FaLinkedin, FaInstagram, FaYoutube, FaEnvelope
-} from 'react-icons/fa';
+import { SiSpringboot, SiFastapi, SiNestjs, SiKotlin, SiTypescript, SiPython } from 'react-icons/si';
+import { FaJava, FaLinkedin, FaInstagram, FaYoutube, FaEnvelope } from 'react-icons/fa';
 
+// Suas fotos: troque os caminhos se quiser
 import minhaFoto from './assets/foto1.jpeg';
+import fotoSobre from './assets/Jardel.jpeg';
 
-import printSuplementos from './assets/site.png';
-import printProjeto2 from './assets/gerador de css.jpeg';
-import printProjeto4 from './assets/Sistema de Agendamento.png';
-import printProjeto5 from './assets/Almoxarifado.jpeg';
-import printProjeto6 from './assets/I.A.jpeg';
-import printProjeto7 from './assets/Bot Vagas.png';
-import printProjeto8 from './assets/Agente IA.png';
+import { FiCoffee } from 'react-icons/fi';
+import p1 from './assets/site.png';
+import p2 from './assets/gerador de css.jpeg';
+import p4 from './assets/Sistema de Agendamento.png';
+import p5 from './assets/Almoxarifado.jpeg';
+import p6 from './assets/I.A.jpeg';
+import p7 from './assets/Bot Vagas.png';
+import p8 from './assets/Agente IA.png';
 
-import certifSantander from './assets/Bootcamp Santander.jpeg';
-import certifEndian from './assets/Endian Firewall certificado.jpg';
-import certifItau from './assets/Itau Bootcamp.png';
-import certifClaude101 from './assets/Claude 101.png';
-import certifAction from './assets/Claude Code in Action.png';
-import certifCode101 from './assets/Claude Code 101.png';
-import certificado from './assets/Imersao Dev com Google Gemini.png';
-import certifingles from './assets/Curso de English .jpeg';
+import c1 from './assets/Bootcamp Santander.jpeg';
+import c2 from './assets/Itau Bootcamp.png';
+import c3 from './assets/Endian Firewall certificado.jpg';
+import c4 from './assets/Claude Code in Action.png';
+import c5 from './assets/Claude Code 101.png';
+import c6 from './assets/Claude 101.png';
+import c7 from './assets/Imersao Dev com Google Gemini.png';
+import c8 from './assets/Curso de English .jpeg';
 
-const SECOES = [
-  ['inicio', 'Início'],
-  ['sobre', 'Sobre'],
-  ['projetos', 'Projetos'],
-  ['certificados', 'Certificados'],
-  ['contato', 'Contato']
+const SECOES = [['estudos', 'Estudos'], ['projetos', 'Projetos'], ['sobre', 'Sobre'], ['contato', 'Contato']];
+
+const ESTUDOS = [
+  ['Faculdade', 'Análise e Desenvolvimento de Sistemas na Estácio (2025–2027).'],
+  ['Bootcamps da DIO', 'Java e Inteligência Artificial com Santander e Itaú.'],
+  ['Projetos práticos', 'Aplico o que estudo usando Git, Clean Code e SOLID.']
 ];
+const ROADMAP = ['Kotlin', 'NestJS', 'Express', 'Linux', 'AWS'];
 
-const SOCIAIS = [
-  ['GitHub', 'https://github.com/luizjardel'],
-  ['LinkedIn', 'https://www.linkedin.com/in/luiz-jardel/?skipRedirect=true'],
-  ['Instagram', 'https://www.instagram.com/dev.jardel/'],
-  ['YouTube', 'https://www.youtube.com/@devjardel'],
-  ['E-mail', 'mailto:luizjardel13@gmail.com']
+const LINGUAGENS = [['Java', FaJava], ['Kotlin', SiKotlin], ['TypeScript', SiTypescript], ['Python', SiPython]];
+const FRAMEWORKS = [['Spring Boot', SiSpringboot], ['FastAPI', SiFastapi], ['NestJS', SiNestjs]];
+
+const TRAJETORIA = [
+  ['Aos 14 anos', 'Conheci a programação criando no Roblox Studio.'],
+  ['Depois', 'Precisei parar para focar nos estudos da Escola.'],
+  ['Hoje, aos 20', 'Estudo Análise e Desenvolvimento de Sistemas na Estácio (2025–2027) e busco minha primeira oportunidade.']
 ];
-
-const ICONES_SOCIAIS = {
-  GitHub: FaGithub,
-  LinkedIn: FaLinkedin,
-  Instagram: FaInstagram,
-  YouTube: FaYoutube,
-  'E-mail': FaEnvelope
-};
-
-const STACK = [
-  ['Back-end', ['Java', 'Spring Boot', 'Spring AI', 'Python']],
-  ['Front-end', ['JavaScript', 'React', 'React Native', 'TypeScript', 'Angular']],
-  ['Bancos de dados', ['PostgreSQL', 'MySQL', 'MongoDB']],
-  ['Infraestrutura', ['Docker', 'Git', 'Ubuntu']],
-  ['Inteligência artificial', ['CrewAI', 'Ollama', 'Llama 3.2', 'Claude Code']],
-  ['Em aprendizado', ['Kotlin', 'Express', 'NestJS', 'Linux', 'AWS']]
-];
-
-// Tecnologias sem ícone aparecem só com o nome.
-const ICONES = {
-  Java: FaJava, 'Spring Boot': SiSpringboot, 'Spring AI': SiSpringboot,
-  Python: SiPython, JavaScript: SiJavascript, React: SiReact,
-  'React Native': SiReact, TypeScript: SiTypescript, Angular: SiAngular,
-  PostgreSQL: SiPostgresql, MySQL: SiMysql, MongoDB: SiMongodb,
-  Docker: SiDocker, Git: SiGit, Ubuntu: SiUbuntu, NestJS: SiNestjs,
-  Kotlin: SiKotlin, Linux: FaLinux, AWS: FaAws, HTML: FaHtml5,
-  CSS: FaCss3Alt, 'Telegram Bot API': SiTelegram
-};
-
-const FRASES = [
-  'APIs REST',
-  'sistemas com banco de dados',
-  'automações com Python',
-  'agentes de I.A locais'
-];
-
-function Tec({ nome }) {
-  const Icone = ICONES[nome];
-  return (
-    <span className="tec">
-      {Icone && <Icone size={16} aria-hidden="true" />}
-      {nome}
-    </span>
-  );
-}
-
-function LinkSocial({ nome, url, className = 'link' }) {
-  const Icone = ICONES_SOCIAIS[nome];
-  return (
-    <a
-      className={`${className} social-item`}
-      href={url}
-      target={url.startsWith('http') ? '_blank' : undefined}
-      rel="noreferrer"
-    >
-      {Icone && <Icone size={17} aria-hidden="true" />}
-      <span>{nome}</span>
-    </a>
-  );
-}
 
 const PROJETOS = [
-  {
-    id: 1,
-    titulo: 'Loja de suplementos',
-    nota: 'Projeto para cliente real',
-    imagem: printSuplementos,
-    descricao:
-      'Aplicação web para uma loja de suplementos. Foi meu primeiro projeto para um cliente real e me permitiu aplicar na prática o que eu estudava.',
-    tecnologias: ['HTML', 'CSS', 'JavaScript'],
-    links: [['Código', 'https://github.com/luizjardel/TITANS-LIFE']]
-  },
-  {
-    id: 2,
-    titulo: 'Almoxarifado compartilhado',
-    nota: 'Hackathon em equipe',
-    imagem: printProjeto5,
-    descricao:
-      'Sistema de gerenciamento de almoxarifado entre empresas. Atuei no back-end, implementando o CRUD de produtos e os módulos de pedidos e transferências de itens.',
-    tecnologias: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker', 'Flyway', 'REST API'],
-    links: [['Código', 'https://github.com/AlissonGCosta/Almoxarifado-Compartilhado']]
-  },
-  {
-    id: 3,
-    titulo: 'Agente de I.A para auditoria de código',
-    imagem: printProjeto8,
-    descricao:
-      'Agente autônomo local para auditoria de código estático, refatoração com Clean Code e SOLID e identificação de vulnerabilidades. Roda o Llama 3.2 na própria máquina, sem APIs pagas e sem expor o código-fonte.',
-    tecnologias: ['Python', 'CrewAI', 'Ollama', 'Llama 3.2'],
-    links: [['Código', 'https://github.com/luizjardel/local-ai-code-reviewer']]
-  },
-  {
-    id: 4,
-    titulo: 'Bot de vagas no Telegram',
-    imagem: printProjeto7,
-    descricao:
-      'Bot em Python que envia vagas de tecnologia automaticamente pelo Telegram, com automação e integração com a API do Telegram.',
-    tecnologias: ['Python', 'Telegram Bot API'],
-    links: [['Código', 'https://github.com/luizjardel/vacancy-monitor']]
-  },
-  {
-    id: 5,
-    titulo: 'Chatbot de texto com I.A',
-    imagem: printProjeto6,
-    descricao:
-      'Chatbot para testes de integração com Spring AI e Ollama. Explora o consumo de modelos de linguagem em uma aplicação Java.',
-    tecnologias: ['Java', 'Spring Boot', 'Spring AI', 'Ollama'],
-    links: [['Código', 'https://github.com/luizjardel/dio-spring-boot-learning-track']]
-  },
-  {
-    id: 6,
-    titulo: 'Sistema de agendamento de horários',
-    imagem: printProjeto4,
-    descricao:
-      'Sistema para gerenciar agendamentos, com cadastro de usuários, criação e gerenciamento de eventos e persistência em banco de dados.',
-    tecnologias: ['Java', 'Spring Boot', 'SQL'],
-    links: []
-  },
-  {
-    id: 7,
-    titulo: 'Gerador de CSS com I.A',
-    imagem: printProjeto2,
-    descricao:
-      'Aplicação web que gera código CSS a partir de instruções do usuário, usando uma API de inteligência artificial.',
-    tecnologias: ['HTML', 'CSS', 'JavaScript'],
-    links: [['Ver site', 'https://gerador-de-css.onrender.com']]
-  }
+  ['Almoxarifado compartilhado', 'Hackathon em equipe. Fiz o CRUD de produtos e os módulos de pedidos e transferências.', 'Java, Spring Boot, PostgreSQL, Docker', p5, 'https://github.com/AlissonGCosta/Almoxarifado-Compartilhado'],
+  ['Agente de I.A para auditoria de código', 'Agente local que revisa código e aponta vulnerabilidades, sem APIs pagas.', 'Python, CrewAI, Ollama', p8, 'https://github.com/luizjardel/local-ai-code-reviewer'],
+  ['Bot de vagas no Telegram', 'Envia vagas de tecnologia automaticamente pelo Telegram.', 'Python, Telegram Bot API', p7, 'https://github.com/luizjardel/vacancy-monitor'],
+  ['Chatbot de texto com I.A', 'Testes de integração de modelos de linguagem em uma aplicação Java.', 'Java, Spring AI, Ollama', p6, 'https://github.com/luizjardel/dio-spring-boot-learning-track'],
+  ['Loja de suplementos', 'Meu primeiro projeto para um cliente real.', 'HTML, CSS, JavaScript', p1, 'https://github.com/luizjardel/TITANS-LIFE'],
+  ['Sistema de agendamento', 'Cadastro de usuários e gerenciamento de eventos com banco de dados.', 'Java, Spring Boot, SQL', p4],
+  ['Gerador de CSS com I.A', 'Gera código CSS a partir das instruções do usuário.', 'HTML, CSS, JavaScript', p2, 'https://gerador-de-css.onrender.com']
 ];
 
 const CERTIFICADOS = [
-  ['Santander 2026 – AI Java Back-end', 'Santander e DIO', '49 h', '2026', certifSantander],
-  ['Itaú – Java com Inteligência Artificial', 'Itaú e DIO', '45 h', '2026', certifItau],
-  ['Endian Firewall Community – Administração profissional', 'Udemy', '14,5 h', '2026', certifEndian],
-  ['Claude Code in Action', 'Anthropic', '3 h', '2026', certifAction],
-  ['Claude Code 101', 'Anthropic', '3 h', '2026', certifCode101],
-  ['Claude 101', 'Anthropic', '1 h', '2026', certifClaude101],
-  ['Imersão Dev com Google Gemini, 10ª edição', 'Alura e Google Gemini', '3 h', '2025', certificado],
-  ['Curso de inglês, nível básico', 'ITEP – Instituto de Tecnologia e Educação Profissional', '100 h', '2025', certifingles]
+  ['Santander 2026, AI Java Back-end', 'Santander e DIO, 49 h', c1],
+  ['Itaú, Java com Inteligência Artificial', 'Itaú e DIO, 45 h', c2],
+  ['Endian Firewall, administração profissional', 'Udemy, 14,5 h', c3],
+  ['Claude Code in Action', 'Anthropic, 3 h', c4],
+  ['Claude Code 101', 'Anthropic, 3 h', c5],
+  ['Claude 101', 'Anthropic, 1 h', c6],
+  ['Imersão Dev com Google Gemini', 'Alura, 3 h', c7],
+  ['Curso de inglês, nível básico', 'ITEP, 100 h', c8]
 ];
+
+const CONTATOS = [
+  ['E-mail', 'luizjardel13@gmail.com', 'mailto:luizjardel13@gmail.com', FaEnvelope],
+  ['LinkedIn', 'luiz-jardel', 'https://www.linkedin.com/in/luiz-jardel/', FaLinkedin],
+  ['YouTube', '@devjardel', 'https://www.youtube.com/@devjardel', FaYoutube],
+  ['Instagram', '@dev.jardel', 'https://www.instagram.com/dev.jardel/', FaInstagram]
+];
+
+const Stack = ({ itens }) => (
+  <ul className="stack">
+    {itens.map(([nome, Icone]) => (
+      <li key={nome}><Icone size={30} aria-hidden="true" />{nome}</li>
+    ))}
+  </ul>
+);
+
+function Nome() {
+  const nome = 'Luiz Jardel :)';
+  const [n, setN] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? nome.length : 0
+  );
+  useEffect(() => {
+    if (n >= nome.length) return;
+    const t = setTimeout(() => setN(n + 1), n ? 90 : 600);
+    return () => clearTimeout(t);
+  }, [n]);
+  return (
+    <h1 aria-label="Luiz Jardel">
+      <span aria-hidden="true">{nome.slice(0, n)}</span>
+      <span className="cursor" aria-hidden="true">|</span>
+    </h1>
+  );
+}
+
+const rotulo = (url) => (url.includes('github.com') ? 'Ver código' : 'Abrir site');
+
+function Carrossel({ ampliar }) {
+  const [atual, setAtual] = useState(0);
+  const total = PROJETOS.length;
+  const [saindo, setSaindo] = useState(false);
+  // Some com o texto, troca o projeto e o novo texto aparece
+  const ir = (indice) => {
+    if (saindo || indice === atual) return;
+    setSaindo(true);
+    setTimeout(() => {
+      setAtual(indice);
+      setSaindo(false);
+    }, 350);
+  };
+  const mover = (passo) => ir((atual + passo + total) % total);
+  const [titulo, desc, tec, img, url] = PROJETOS[atual];
+
+  return (
+    <div className="carrossel" role="region" aria-label="Carrossel de projetos"
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') mover(-1);
+        if (e.key === 'ArrowRight') mover(1);
+      }}>
+      <div className="destaque">
+        {PROJETOS.map(([nome, , , capa], i) => (
+          <img key={nome} src={capa} alt={i === atual ? `Tela do projeto ${nome}` : ''}
+            className={i === atual ? 'ativa' : i === (atual - 1 + total) % total ? 'antes' : 'depois'} />
+        ))}
+        <button type="button" className="seta esq" onClick={() => mover(-1)} aria-label="Projeto anterior">‹</button>
+        <button type="button" className="seta dir" onClick={() => mover(1)} aria-label="Próximo projeto">›</button>
+        <div className={saindo ? 'legenda saindo' : 'legenda'} key={titulo}>
+          <h3>{titulo}</h3>
+          <p>{desc}</p>
+          <p className="tecs">{tec}</p>
+          <div className="acoes">
+            {url && <a href={url} target="_blank" rel="noreferrer">{rotulo(url)}</a>}
+            <button type="button" onClick={() => ampliar(img)}>Ampliar imagem</button>
+          </div>
+        </div>
+      </div>
+
+      <div className="lado">
+        {[1, 2].map((passo) => {
+          const indice = (atual + passo) % total;
+          const [nome, , , capa] = PROJETOS[indice];
+          return (
+            <button type="button" key={`${atual}-${nome}`} className="mini" onClick={() => mover(passo)}>
+              <img src={capa} alt="" />
+              <span>{nome}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="pontos">
+        {PROJETOS.map(([nome], i) => (
+          <button type="button" key={nome} onClick={() => ir(i)}
+            aria-label={`Mostrar ${nome}`} aria-current={i === atual}>
+            {i === atual && <span className="progresso" onAnimationEnd={() => mover(1)} />}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const [zoom, setZoom] = useState(null);
-  const [ativa, setAtiva] = useState('inicio');
-  const [fi, setFi] = useState(0);
   const [tema, setTema] = useState(() => {
-    try {
-      return localStorage.getItem('tema') || 'escuro';
-    } catch {
-      return 'escuro';
-    }
+    try { return localStorage.getItem('tema') || 'escuro'; } catch { return 'escuro'; }
   });
 
-  // Aplica o tema na página inteira e lembra a escolha.
   useEffect(() => {
     document.documentElement.dataset.tema = tema;
-    try {
-      localStorage.setItem('tema', tema);
-    } catch {
-      /* sem armazenamento: o tema vale só nesta visita */
-    }
+    try { localStorage.setItem('tema', tema); } catch { /* sem armazenamento */ }
   }, [tema]);
 
-  // Marca no menu a seção que está no meio da tela.
+  // Revela os blocos quando entram na tela
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => e.isIntersecting && setAtiva(e.target.id)),
-      { rootMargin: '-45% 0px -50% 0px' }
-    );
-    SECOES.forEach(([id]) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    const io = new IntersectionObserver((itens) => itens.forEach((i) => {
+      if (i.isIntersecting) {
+        i.target.classList.add('visivel');
+        io.unobserve(i.target);
+      }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('section h2, .sobre p, .certs li, section > p, footer, .estudo li, .roadmap li, article, .carrossel, .trilha li, .stack li, .contatos li, .foto-sobre')
+      .forEach((el) => { el.classList.add('revela'); io.observe(el); });
+    return () => io.disconnect();
   }, []);
 
-  // Imagem ampliada: trava a rolagem e fecha com Esc.
   useEffect(() => {
     if (!zoom) return;
     const fechar = (e) => e.key === 'Escape' && setZoom(null);
-    document.documentElement.style.overflow = 'hidden';
     window.addEventListener('keydown', fechar);
-    return () => {
-      document.documentElement.style.overflow = '';
-      window.removeEventListener('keydown', fechar);
-    };
+    return () => window.removeEventListener('keydown', fechar);
   }, [zoom]);
-
-  // Troca a frase da abertura (fica parada para quem prefere menos movimento).
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setFi((i) => (i + 1) % FRASES.length), 2800);
-    return () => clearInterval(t);
-  }, []);
-
-  // Títulos das seções aparecem uma vez, quando entram na tela.
-  useEffect(() => {
-    const alvos = document.querySelectorAll('.sec h2, .chamada');
-    alvos.forEach((el) => el.classList.add('anim-texto'));
-    const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('on');
-            io.unobserve(e.target);
-          }
-        }),
-      { rootMargin: '0px 0px -10% 0px' }
-    );
-    alvos.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
 
   return (
     <div className="app">
       <style>{CSS}</style>
 
-      <nav className="pill" aria-label="Seções">
-        {SECOES.map(([id, nome]) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            aria-current={ativa === id ? 'true' : undefined}
-          >
-            {nome}
-          </a>
-        ))}
-        <span className="sep" aria-hidden="true" />
-        <button
-          type="button"
-          className="tema"
-          onClick={() => setTema(tema === 'escuro' ? 'claro' : 'escuro')}
-          aria-label={tema === 'escuro' ? 'Mudar para tema branco' : 'Mudar para tema preto'}
-          title={tema === 'escuro' ? 'Tema branco' : 'Tema preto'}
-        >
-          {tema === 'escuro' ? (
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-          )}
+      <nav aria-label="Seções">
+        {SECOES.map(([id, nome]) => <a key={id} href={`#${id}`}>{nome}</a>)}
+        <button type="button" onClick={() => setTema(tema === 'escuro' ? 'claro' : 'escuro')}
+          aria-label={tema === 'escuro' ? 'Mudar para tema branco' : 'Mudar para tema preto'}>
+          {tema === 'escuro' ? '☀️' : '🌙'}
         </button>
       </nav>
 
       <main>
-        <section id="inicio" className="hero">
-          <div className="wrap hero-grid">
-            <div>
-              <p className="rise status" style={{ '--i': 0 }}>
-                Fortaleza, Ceará. Disponível para estágio e vagas júnior.
-              </p>
-              <h1 aria-label="Luiz Jardel">
-                {'Luiz Jardel'.split('').map((c, i) => (
-                  <span key={i} className="letra" style={{ '--l': i }} aria-hidden="true">
-                    {c === ' ' ? '\u00A0' : c}
-                  </span>
-                ))}
-              </h1>
-              <p className="rise lead" style={{ '--i': 2 }}>
-                Desenvolvedor back-end com foco em Java e Spring Boot.
-              </p>
-              <p className="rise lead lead2" style={{ '--i': 2 }}>
-                Construo <span key={fi} className="troca">{FRASES[fi]}</span>.
-              </p>
-              <div className="rise acoes" style={{ '--i': 3 }}>
-                <a className="botao" href="#projetos">
-                  Ver projetos
-                </a>
-                {SOCIAIS.filter(([n]) => ['GitHub', 'LinkedIn', 'E-mail'].includes(n)).map(
-                  ([nome, url]) => (
-                    <a
-                      key={nome}
-                      className="link"
-                      href={url}
-                      target={url.startsWith('http') ? '_blank' : undefined}
-                      rel="noreferrer"
-                    >
-                      {nome}
-                    </a>
-                  )
-                )}
-              </div>
-            </div>
-            <div className="rise foto" style={{ '--i': 2 }}>
-              <img
-                src={minhaFoto}
-                alt="Luiz Jardel"
-                onError={(e) => (e.currentTarget.style.display = 'none')}
-              />
-            </div>
-          </div>
-        </section>
+        <header className="hero">
+          <div className="retrato"><img src={minhaFoto} alt="Luiz Jardel" /></div>
+          <p>Oi! Eu sou o</p>
+          <Nome />
+          <p>estudante de back-end, 20 anos 👨‍💻</p>
+          <p>Hoje, estou em busca da minha <strong>primeira oportunidade como dev</strong>.</p>
+          <p className="suave">Ainda não trabalhei na área. Estou estudando, construindo projetos e procurando estágio ou vaga júnior.</p>
+          <p>Me acompanhe no{' '}
+            <a href={CONTATOS[2][2]} target="_blank" rel="noreferrer">YouTube</a>,{' '}
+            <a href={CONTATOS[3][2]} target="_blank" rel="noreferrer">Instagram</a> e{' '}
+            <a href={CONTATOS[1][2]} target="_blank" rel="noreferrer">LinkedIn</a>.
+          </p>
+          <a className="botao" href="#projetos">Ver projetos</a>
+        </header>
 
-        <section id="sobre" className="sec">
-          <div className="wrap grade">
-            <h2>Sobre</h2>
-            <div className="duas">
-              <div className="texto">
-                <p>
-                  Desenvolvedor back-end com foco em Java e Spring Boot, em busca
-                  da primeira oportunidade na área.
-                </p>
-                <p>
-                  Minha experiência inclui APIs REST, sistemas com persistência em
-                  banco de dados, automações com Python e agentes de I.A rodando
-                  localmente. Participei de um Hackathon em equipe como
-                  desenvolvedor back-end, implementando o CRUD de produtos e os
-                  módulos de pedidos e transferências de um sistema de
-                  almoxarifado.
-                </p>
-                <p>
-                  Estudo Análise e Desenvolvimento de Sistemas na Estácio
-                  (2025–2027) e invisto em projetos práticos e boas práticas de
-                  desenvolvimento, como Git, Clean Code e SOLID.
-                </p>
-              </div>
-              <dl className="stack">
-                {STACK.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v.map((n) => <Tec key={n} nome={n} />)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </section>
-
-        <section id="projetos" className="sec">
-          <div className="wrap">
-            <h2 className="topo">Projetos</h2>
-          </div>
-          <div className="lista-proj">
-            {PROJETOS.map((p) => (
-              <article key={p.id} className="proj-faixa">
-                <div className="wrap proj">
-                  <div>
-                    <h3>
-                      {p.titulo}
-                      {p.nota && <span>{p.nota}</span>}
-                    </h3>
-                    <p className="descricao">{p.descricao}</p>
-                    <ul className="tags" aria-label="Tecnologias utilizadas">
-                      {p.tecnologias.map((t) => (
-                        <li key={t}><Tec nome={t} /></li>
-                      ))}
-                    </ul>
-                    {p.links.length > 0 && (
-                      <p className="links">
-                        {p.links.map(([nome, url]) => (
-                          <a key={nome} className="link" href={url} target="_blank" rel="noreferrer">
-                            {nome}
-                          </a>
-                        ))}
-                      </p>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    className="thumb"
-                    onClick={() => setZoom(p.imagem)}
-                    aria-label={`Ampliar imagem de ${p.titulo}`}
-                  >
-                    <img src={p.imagem} alt="" loading="lazy" />
-                  </button>
-                </div>
-              </article>
+        <section id="estudos">
+          <h2>Como estou estudando</h2>
+          <ul className="estudo">
+            {ESTUDOS.map(([titulo, texto]) => (
+              <li key={titulo}><h3>{titulo}</h3><p className="suave">{texto}</p></li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        <section id="certificados" className="sec">
-          <div className="wrap grade">
-            <h2>Certificados</h2>
-            <ul className="certs">
-              {CERTIFICADOS.map(([titulo, inst, horas, ano, img]) => (
-                <li key={titulo}>
-                  <button type="button" onClick={() => setZoom(img)}>
-                    <span className="c-info">
-                      <strong>{titulo}</strong>
-                      <small>
-                        {inst}, {horas}
-                      </small>
-                    </span>
-                    <span className="c-ano">{ano}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <section id="stacks">
+          <h2>Minhas stacks</h2>
+          <h3>Linguagens</h3>
+          <Stack itens={LINGUAGENS} />
+          <h3>Frameworks</h3>
+          <Stack itens={FRAMEWORKS} />
         </section>
 
-        <section id="contato" className="sec fim">
-          <div className="wrap grade contato-grade">
-            <h2>Contato</h2>
-            <div className="duas contato-duas">
-              <p className="chamada">Vamos conversar sobre a sua vaga ou projeto.</p>
-              <ul className="redes">
-                {SOCIAIS.map(([nome, url]) => (
-                  <li key={nome}>
-                    <LinkSocial nome={nome} url={url} />
-                  </li>
-                ))}
-              </ul>
+        <section id="projetos">
+          <h2>Projetos</h2>
+          <p className="suave">Mais código no <a href="https://github.com/luizjardel" target="_blank" rel="noreferrer">meu GitHub</a>.</p>
+          <Carrossel ampliar={setZoom} />
+        </section>
+
+        <section id="roadmap">
+          <h2>Meu roadmap de estudos</h2>
+          <p>O que estou aprendendo e aprofundando agora:</p>
+          <ul className="roadmap">{ROADMAP.map((t) => <li key={t}>{t}</li>)}</ul>
+        </section>
+
+        <section id="sobre">
+          <div className="sobre">
+            <div>
+              <h2>Sobre mim:</h2>
+              <p>Tenho 20 anos e sou estudante de <mark>desenvolvimento back-end</mark>, em busca da minha primeira oportunidade na área.</p>
+              <p>Conheci a programação aos 14 anos, criando no <mark>Roblox Studio</mark>.</p>
+              <p>Já criei APIs REST, automações em Python e agentes de I.A locais, e participei de <mark>hackathons e eventos de tecnologia</mark>.</p>
+              <p>Sou de <mark>Fortaleza, Ceará</mark> <FiCoffee className="cafe" aria-hidden="true" /></p>
             </div>
+            <img className="foto-sobre" src={fotoSobre} alt="Luiz Jardel" loading="lazy" />
           </div>
         </section>
+
+        <section>
+          <h2>Minha trajetória</h2>
+          <ol className="trilha">
+            {TRAJETORIA.map(([quando, texto]) => (
+              <li key={quando}><h3>{quando}</h3><p>{texto}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h2>Certificados</h2>
+          <ul className="certs">
+            {CERTIFICADOS.map(([titulo, info, img]) => (
+              <li key={titulo}>
+                <button type="button" onClick={() => setZoom(img)}>
+                  {titulo}<span className="suave">{info}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contato">
+          <h2>Contato</h2>
+          <p>Vamos conversar sobre uma vaga ou projeto?</p>
+          <ul className="contatos">
+            {CONTATOS.map(([nome, usuario, url, Icone]) => (
+              <li key={nome}>
+                <a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                  <Icone size={22} aria-hidden="true" />
+                  <span><strong>{nome}</strong><span className="suave">{usuario}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <footer className="suave">Criado por Luiz Jardel</footer>
       </main>
 
       {zoom && (
-        <div className="overlay" onClick={() => setZoom(null)} role="dialog" aria-modal="true">
-          <button type="button" className="fechar" onClick={() => setZoom(null)} aria-label="Fechar imagem">
-            Fechar
-          </button>
-          <img src={zoom} alt="" onClick={(e) => e.stopPropagation()} />
-        </div>
+        <button type="button" className="overlay" onClick={() => setZoom(null)} aria-label="Fechar imagem">
+          <img src={zoom} alt="" />
+        </button>
       )}
     </div>
   );
 }
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap');
 
 :root {
-  --fundo: #000000;
-  --texto: #ececec;
-  --suave: #9b9b9b;
-  --linha: rgba(255, 255, 255, 0.13);
-  --vidro: rgba(0, 0, 0, 0.7);
-  --ativo: rgba(255, 255, 255, 0.1);
-  --brilho: rgba(255, 255, 255, 0.16);
-  --brilho-forte: rgba(255, 255, 255, 0.28);
-  --sombra: 0 0 28px var(--brilho);
-  --sombra-hover: 0 0 46px var(--brilho-forte);
-  --reflexo: rgba(255, 255, 255, 0.16);
-  --painel: #111111;
-  --overlay: rgba(0, 0, 0, 0.95);
-  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --sans: 'Instrument Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --texto: #f3ece5; --suave: #b8ada3; --laranja: #c99357; --fundo-botao: #19130f; --cartao: rgba(255,240,225,.04);
+  --linha: rgba(201,147,87,.22);
+  --gradiente: radial-gradient(ellipse 60% 45% at 0% 30%, rgba(154,112,64,.22), transparent), linear-gradient(180deg, #19130f 0%, #100c0a 45%, #050302 100%);
   color-scheme: dark;
 }
-
 :root[data-tema='claro'] {
-  --fundo: #ffffff;
-  --texto: #0a0a0a;
-  --suave: #5c5c5c;
-  --linha: rgba(0, 0, 0, 0.14);
-  --vidro: rgba(255, 255, 255, 0.78);
-  --ativo: rgba(0, 0, 0, 0.07);
-  --brilho: rgba(0, 0, 0, 0.28);
-  --brilho-forte: rgba(0, 0, 0, 0.46);
-  --sombra: 0 0 30px var(--brilho);
-  --sombra-hover: 0 0 50px var(--brilho-forte);
-  --reflexo: rgba(0, 0, 0, 0.14);
-  --painel: #f0f0f0;
-  --overlay: rgba(255, 255, 255, 0.96);
+  --texto: #170b02; --suave: #5b463a; --laranja: #85592a; --fundo-botao: #fff; --cartao: rgba(255,255,255,.7);
+  --linha: rgba(133,89,42,.28);
+  --gradiente: radial-gradient(ellipse 60% 45% at 0% 30%, rgba(154,112,64,.22), transparent), linear-gradient(180deg, #f1e4d5 0%, #faf5ef 45%, #fff 100%);
   color-scheme: light;
 }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--gradiente); }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  scrollbar-color: var(--suave) var(--fundo);
-  scrollbar-width: thin;
-}
+.app { color: var(--texto); font: .95rem/1.7 'Geist Mono', monospace; }
+.app * { box-sizing: border-box; }
+.app a { color: var(--laranja); }
+.app ul, .app ol { list-style: none; padding: 0; }
+.app img { display: block; max-width: 100%; }
+.app button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.app :focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
+.app h1, .app h2, .app h3 { font-family: 'Geist Mono', monospace; line-height: 1.15; }
+.app h1 { font-size: clamp(2.8rem, 11vw, 5rem); font-weight: 600; margin: 0 0 16px; }
+.app h2 { font-size: 2rem; margin: 0 0 24px; }
+.app h3 { font-size: 1.25rem; margin: 24px 0 6px; }
+.app p { margin: 0 0 8px; }
+.suave { color: var(--suave); }
 
-body { margin: 0; background: var(--fundo); }
+.app nav { position: sticky; top: 12px; z-index: 5; width: max-content; max-width: calc(100% - 16px); margin: 12px auto 0; display: flex; align-items: center; gap: 4px; padding: 6px 8px; background: var(--cartao); backdrop-filter: blur(12px); border: 1px solid var(--linha); border-radius: 99px; }
+.app nav a { color: var(--texto); text-decoration: none; padding: 4px 9px; font-size: .9rem; }
+.app nav a:hover { color: var(--laranja); }
 
-.app {
-  min-height: 100vh;
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: var(--sans);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
+.app main { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.app section { padding: 72px 0 0; }
+.app section:last-child { padding-bottom: 72px; }
 
-.app *, .app *::before, .app *::after { box-sizing: border-box; }
-.app h1, .app h2, .app h3, .app p, .app dl, .app dd, .app ul { margin: 0; padding: 0; }
-.app ul { list-style: none; }
-.app a { color: inherit; text-decoration: none; }
-.app button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.hero { text-align: center; padding-top: 56px; animation: entrar .8s ease both; }
+@keyframes entrar { from { opacity: 0; transform: translateY(16px); } }
+.retrato { width: min(320px, 85%); aspect-ratio: 4/5; margin: 0 auto 28px; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); animation: flutuar 6s ease-in-out infinite; }
+.retrato img, .foto-sobre { width: 100%; height: 100%; object-fit: cover; }
+.retrato img { animation: aproximar 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes flutuar { 50% { transform: translateY(-10px); } }
+@keyframes aproximar { from { transform: scale(1.18); filter: blur(8px); } }
+.cursor { color: var(--texto); animation: piscar 1s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+.app h1 { min-height: 1.15em; }
+.app .botao { display: inline-block; margin-top: 20px; padding: 12px 28px; border-radius: 99px; background: var(--texto); color: var(--fundo-botao); font-weight: 600; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.app .botao:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(201,147,87,.5); }
 
-.app :focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; border-radius: 2px; }
+.revela { opacity: 0; translate: 0 28px; }
+.revela.visivel { opacity: 1; translate: 0 0; }
+.app .revela { transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1), transform .25s, border-color .25s; }
+.stack li:nth-child(2), .contatos li:nth-child(2) { transition-delay: .1s; }
+.stack li:nth-child(3), .contatos li:nth-child(3) { transition-delay: .2s; }
+.stack li:nth-child(4), .contatos li:nth-child(4) { transition-delay: .3s; }
+.app .stack li:hover { transform: translateY(-6px) rotate(-2deg); border-color: var(--laranja); }
+.app article button img { transition: transform .5s; }
+.app article button:hover img { transform: scale(1.05); }
+.app .certs button { transition: padding .25s; }
+.app .certs button:hover { padding-left: 10px; }
 
-/* Ocupa toda a largura disponível com respiro proporcional do celular ao desktop */
-.wrap {
-  width: 100%;
-  max-width: none;
-  margin: 0 auto;
-  padding: 0 clamp(20px, 4.5vw, 72px);
-}
+.app .foto-sobre { height: 320px; border-radius: 20px; object-position: center 40%; }
+.app .trilha { border-left: 3px solid var(--laranja); margin: 32px 0 0 7px; }
+.trilha li { position: relative; padding: 0 0 20px 26px; }
+.trilha li::before { content: ''; position: absolute; left: -9px; top: 5px; width: 15px; height: 15px; background: var(--laranja); border-radius: 3px; transform: rotate(12deg); }
+.app .trilha h3 { margin-top: 0; }
 
-/* Menu flutuante */
-.pill {
-  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-  z-index: 50; display: flex; align-items: center; gap: 2px; padding: 5px;
-  max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none;
-  background: var(--vidro);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--linha); border-radius: 999px;
-}
-.pill::-webkit-scrollbar { display: none; }
-.pill a {
-  display: inline-flex; align-items: center;
-  padding: 7px 15px; border-radius: 999px; font-size: 0.9375rem; line-height: 1.2;
-  color: var(--suave); white-space: nowrap; transition: color 0.2s, background-color 0.2s;
-}
-.pill a:hover { color: var(--texto); }
-.pill a[aria-current='true'] { color: var(--texto); background: var(--ativo); }
+.app .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 12px 0; }
+.stack li { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 8px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; }
+.stack svg { color: var(--laranja); }
 
-/* Abertura: o único movimento automático da página */
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 90ms); }
+.app article { margin-top: 48px; }
+.app article button { width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--linha); cursor: zoom-in; }
+.app article img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
 
-.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 112px 0 72px; }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: center;
-}
-.foto {
-  justify-self: end;
-  width: 100%;
-  max-width: clamp(280px, 28vw, 440px);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid var(--linha);
-  box-shadow: 0 0 56px var(--brilho);
-  background: var(--fundo);
-}
-.foto img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 56% 58%;
-  transform: scale(1.25);
-  transform-origin: 56% 58%;
-}
-.hero::before { content: ''; position: absolute; top: 14%; left: 50%; width: min(760px, 90vw); height: 340px; transform: translateX(-50%); background: radial-gradient(closest-side, var(--brilho), transparent); opacity: 0.55; filter: blur(24px); pointer-events: none; }
-.hero-grid { position: relative; }
-@keyframes letra { from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-.letra { display: inline-block; animation: letra 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--l) * 55ms + 180ms); }
-@keyframes troca { from { opacity: 0; transform: translateY(0.4em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-.troca { display: inline-block; animation: troca 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.lead2 { margin-top: 2px; }
-.anim-texto { opacity: 0; transform: translateY(14px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.anim-texto.on { opacity: 1; transform: none; }
-.status { color: var(--suave); font-size: 1rem; margin-bottom: 14px; }
-.hero h1 {
-  text-shadow: 0 0 32px var(--brilho);
-  font-family: var(--serif); font-weight: 400;
-  font-size: clamp(3.3rem, 8.8vw, 7.2rem); line-height: 0.96; letter-spacing: -0.02em;
-  margin-bottom: 24px;
-}
-.lead { max-width: 40rem; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); color: var(--texto); }
-.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 32px; }
-.botao {
-  background: var(--texto); color: var(--fundo) !important; font-weight: 500; font-size: 1rem;
-  padding: 12px 24px; border-radius: 999px; transition: opacity 0.2s, box-shadow 0.25s;
-}
-.botao:hover { opacity: 0.92; box-shadow: 0 0 28px var(--brilho); }
+.app .certs button { width: 100%; text-align: left; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.certs span, .contatos span span { display: block; font-size: .9rem; }
 
-.link { color: var(--texto); font-size: 1rem; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.25s; padding-bottom: 2px; }
-.link:hover { background-size: 100% 1px; }
+.app .contatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.app .contatos a { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; text-decoration: none; }
+.app .contatos a:hover { border-color: var(--laranja); }
+.contatos strong { color: var(--texto); }
 
-/* Seções */
-.sec { width: 100%; padding: clamp(68px, 8vw, 104px) 0; border-top: 1px solid var(--linha); background: var(--fundo); }
-.grade {
-  display: grid;
-  grid-template-columns: clamp(160px, 16vw, 230px) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
-}
-.sec h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 2.7vw, 2.4rem); line-height: 1.1; }
-.sec p { max-width: 46rem; }
-.sec .texto p { font-size: 1.0625rem; }
-.sec .texto p + p { margin-top: 1.1em; }
-.duas {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: start;
+.app .overlay { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.92); cursor: zoom-out; }
+.overlay img { max-height: 90vh; }
+
+section { text-align: center; }
+.trilha, .certs, article, .contatos { text-align: left; }
+.app .foto-sobre { max-width: 320px; height: 400px; margin: 24px auto 0; }
+.app .estudo { display: grid; gap: 12px; }
+.estudo li { padding: 4px 20px 18px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; }
+.app .roadmap { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.roadmap li { padding: 8px 18px; border: 1px solid var(--linha); border-radius: 99px; background: var(--cartao); }
+.app article { padding: 12px 12px 20px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 24px; }
+.app footer { text-align: center; padding: 0 0 32px; }
+
+/* Carrossel: sai da coluna estreita para ganhar largura */
+.app .carrossel { width: min(1080px, calc(100vw - 40px)); margin: 24px 0 0 50%; transform: translateX(-50%); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; text-align: left; }
+.destaque { position: relative; min-height: 440px; overflow: hidden; border-radius: 16px; border: 1px solid var(--linha); background: #0b0807; color: #fff; }
+.legenda { position: absolute; inset: auto 0 0; padding: 90px 22px 18px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%, #000); }
+.app .legenda h3 { margin: 0 0 6px; }
+.legenda .tecs { font-size: .8rem; color: #cbbdb3; }
+.app .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.app .acoes a, .app .acoes button { padding: 6px 14px; font-size: .85rem; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; background: rgba(0,0,0,.5); }
+.app .acoes > :hover { border-color: #c99357; }
+.app .seta { position: absolute; top: 34%; z-index: 1; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 1.6rem; line-height: 1; }
+.seta.esq { left: 12px; }
+.seta.dir { right: 12px; }
+.lado { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
+.app .mini { display: flex; flex-direction: column; gap: 8px; text-align: left; font-weight: 600; font-size: .85rem; }
+.app .mini img { width: 100%; height: 180px; flex: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--linha); transition: transform .3s; }
+.app .mini:hover img { transform: translateY(-4px); }
+.pontos { grid-column: 1 / -1; display: flex; justify-content: center; gap: 8px; }
+.app .pontos button { width: 10px; height: 10px; border-radius: 99px; background: var(--suave); opacity: .5; transition: width .3s; }
+.app .pontos button[aria-current='true'] { width: 28px; background: var(--laranja); opacity: 1; }
+@media (max-width: 760px) {
+  .app .carrossel { grid-template-columns: 1fr; }
+  .lado { display: none; }
+  .destaque { min-height: 480px; }
+  .app .seta { top: 22%; }
 }
 
-.stack { border-top: 1px solid var(--linha); }
-.stack div { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--linha); }
-.stack dt { color: var(--suave); font-size: 1rem; }
-.stack dd { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.tec { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; }
-.tec svg { flex-shrink: 0; opacity: 0.88; }
-
-/* Projetos — faixa, linha horizontal e aura/animação na print */
-.topo { margin-bottom: clamp(36px, 5vw, 56px); }
-.lista-proj { width: 100%; }
-.proj-faixa { width: 100%; background: var(--fundo); border-top: 1px solid var(--linha); }
-.proj-faixa:first-child { border-top: 0; }
-.proj {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
-  padding-top: 52px;
-  padding-bottom: 52px;
-}
-.proj-faixa:first-child .proj { padding-top: 0; }
-.proj-faixa:last-child .proj { padding-bottom: 0; }
-.proj h3 { font-size: clamp(1.4rem, 1.7vw, 1.6rem); font-weight: 500; line-height: 1.3; margin-bottom: 4px; }
-.proj h3 span { display: block; color: var(--suave); font-weight: 400; font-size: 1rem; margin-top: 4px; }
-.proj p { color: var(--suave); }
-.proj .descricao { margin-top: 18px; font-size: 1.0625rem; line-height: 1.7; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.tags li { font-size: 0.875rem; line-height: 1; padding: 9px 14px; border: 1px solid var(--linha); border-radius: 999px; color: var(--texto); }
-.proj .links { margin-top: 24px; display: flex; gap: 20px; }
-.proj .links .link { font-size: 1rem; }
-
-@keyframes brilhoSuave {
-  0%, 100% { box-shadow: var(--sombra); }
-  50% { box-shadow: var(--sombra-hover); }
-}
-
-.thumb {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid var(--linha);
-  background: var(--painel);
-  cursor: zoom-in;
-  box-shadow: var(--sombra);
-  animation: brilhoSuave 4.5s ease-in-out infinite;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-}
-.thumb::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    var(--reflexo) 50%,
-    transparent 80%
-  );
-  transform: translateX(-130%) skewX(-18deg);
-  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
-  opacity: 0;
-  pointer-events: none;
-}
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.35s ease;
-}
-.thumb:hover,
-.thumb:focus-visible {
-  transform: translateY(-3px);
-  border-color: var(--texto);
-  box-shadow: var(--sombra-hover);
-}
-.thumb:hover::after,
-.thumb:focus-visible::after {
-  opacity: 1;
-  transform: translateX(130%) skewX(-18deg);
-}
-.thumb:hover img,
-.thumb:focus-visible img {
-  transform: scale(1.035);
-  filter: brightness(1.04);
-}
-
-/* Certificados */
-.certs { width: 100%; }
-.certs li { border-top: 1px solid var(--linha); }
-.certs li:first-child { border-top: 0; }
-.certs button {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 20px;
-  padding: 18px 0;
-  cursor: zoom-in;
-}
-.c-info strong { display: block; font-size: 1.0625rem; font-weight: 500; transition: color 0.2s; }
-.c-info small { color: var(--suave); font-size: 0.9375rem; }
-.c-ano { color: var(--suave); font-size: 0.9375rem; flex-shrink: 0; }
-.certs button:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-
-@media (min-width: 900px) {
-  .certs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 clamp(32px, 4vw, 64px);
-  }
-  .certs li:nth-child(2) {
-    border-top: 0;
-  }
-}
-
-/* Contato */
-.fim { padding-bottom: 84px; }
-.contato-grade, .contato-duas { align-items: start; }
-.chamada { font-family: var(--serif); font-size: clamp(2.1rem, 3.8vw, 3rem); line-height: 1.15; max-width: 22ch !important; }
-.redes { border-top: 1px solid var(--linha); width: 100%; }
-.redes li { padding: 16px 0; border-bottom: 1px solid var(--linha); font-size: 1.125rem; }
-.social-item { display: inline-flex; align-items: center; gap: 10px; }
-.social-item svg { flex-shrink: 0; opacity: 0.9; }
-
-/* Botão de tema, alinhado ao centro da NavBar */
-.pill > * { flex-shrink: 0; }
-.pill .sep { width: 1px; height: 18px; background: var(--linha); align-self: center; margin: 0 6px 0 4px; }
-.pill .tema {
-  width: 32px; height: 32px;
-  display: inline-flex; align-items: center; justify-content: center;
-  align-self: center; text-align: center; line-height: 1;
-  border-radius: 50%; color: var(--suave);
-  transition: color 0.2s, background-color 0.2s;
-}
-.pill .tema svg { display: block; }
-.pill .tema:hover { color: var(--texto); background: var(--ativo); }
-
-/* Imagem ampliada */
-@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
-.overlay { position: fixed; inset: 0; z-index: 100; background: var(--overlay); display: flex; align-items: center; justify-content: center; padding: 56px 16px 16px; cursor: zoom-out; animation: aparecer 0.2s ease; }
-.overlay img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; cursor: default; }
-.fechar { position: absolute; top: 16px; right: 20px; color: var(--texto); font-size: 0.9375rem; padding: 6px 12px; border: 1px solid var(--linha); border-radius: 999px; }
-.fechar:hover { background: var(--ativo); }
-
-@media (max-width: 860px) {
-  .grade { grid-template-columns: 1fr; gap: 28px; }
-  .duas { grid-template-columns: 1fr; gap: 40px; }
-  .hero { padding: 96px 0 64px; min-height: auto; }
-  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-  .foto { order: -1; justify-self: center; max-width: 240px; }
-  .stack div { grid-template-columns: 1fr; gap: 4px; }
-  .proj { grid-template-columns: 1fr; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
-  .thumb { order: -1; aspect-ratio: 16 / 9; }
-  .pill a { padding: 6px 10px; font-size: 0.875rem; }
-  .lead2 { min-height: 3.4em; }
-}
-
-@media (max-width: 520px) {
-  .wrap { padding: 0 18px; }
-  .pill { padding: 4px; }
-  .pill a { padding: 6px 8px; font-size: 0.8125rem; }
-  .pill a:first-child { display: none; }
-  .pill .sep { margin: 0 3px; }
-  .hero h1 { font-size: clamp(2.9rem, 13.5vw, 3.8rem); }
-  .acoes { gap: 12px 20px; }
-}
+/* Animações do carrossel */
+@keyframes subir { from { opacity: 0; transform: translateY(16px); } }
+.legenda > * { animation: subir .5s ease both; }
+.legenda > :nth-child(2) { animation-delay: .08s; }
+.legenda > :nth-child(3) { animation-delay: .16s; }
+.app .legenda > :nth-child(4) { animation-delay: .24s; }
+.mini { animation: subir .5s ease both; }
+.mini + .mini { animation-delay: .12s; }
+.app .seta { transition: transform .25s, background-color .25s; }
+.app .seta:hover { transform: scale(1.15); background: #9a7040; }
+.app .pontos button { position: relative; overflow: hidden; }
+.app .pontos button[aria-current='true'] { background: rgba(201,147,87,.3); }
+.progresso { position: absolute; inset: 0; background: var(--laranja); transform-origin: left; animation: encher 6s linear both; }
+@keyframes encher { from { transform: scaleX(0); } }
+.carrossel:hover .progresso, .carrossel:has(:focus-visible) .progresso { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .overlay, .letra, .troca, .thumb { animation: none; }
-  .thumb::after { display: none; }
-  .anim-texto { opacity: 1; transform: none; }
-  .app * { transition: none !important; }
+  .app *, .hero { animation: none !important; transition: none !important; }
+  .revela { opacity: 1; translate: 0 0; }
+}
+/* Transição entre os slides */
+.app .destaque > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease, transform .9s cubic-bezier(.65,0,.35,1); }
+.app .destaque > img.antes { transform: translateX(-100%); }
+.app .destaque > img.depois { transform: translateX(100%); }
+.app .destaque > img.ativa { opacity: 1; transform: none; }
+.legenda { z-index: 1; }
+
+/* Com movimento reduzido no sistema, só esmaece */
+@media (prefers-reduced-motion: reduce) {
+  .app .destaque > img { transform: none !important; transition: opacity .6s ease !important; }
+}
+/* Sobre mim: texto à esquerda, foto à direita */
+.app .sobre { width: min(1080px, calc(100vw - 40px)); margin-left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(32px, 7vw, 120px); align-items: start; text-align: left; }
+.app .sobre p { margin-bottom: 24px; }
+.app .sobre mark { background: none; color: var(--laranja); }
+.app .sobre .foto-sobre { width: 100%; max-width: 300px; height: auto; aspect-ratio: 5/6; margin: 12px 0 0; border-radius: 10px; }
+@media (max-width: 760px) {
+  .app .sobre { grid-template-columns: 1fr; gap: 8px; }
+  .app .sobre .foto-sobre { justify-self: center; }
+}
+/* Menu desce ao abrir */
+.app nav { animation: descer .7s ease both; }
+@keyframes descer { from { opacity: 0; translate: 0 -24px; } }
+.app nav a { background: linear-gradient(var(--laranja), var(--laranja)) center 100% / 0 2px no-repeat; transition: background-size .3s, color .3s; }
+.app nav a:hover { background-size: 70% 2px; }
+.app nav button { transition: rotate .4s, scale .25s; }
+.app nav button:hover { rotate: 30deg; scale: 1.2; }
+
+/* Abertura em sequência */
+.hero > p, .hero > h1, .hero > .botao { animation: subir .6s ease backwards; }
+.hero > p:nth-of-type(2) { animation-delay: .12s; }
+.hero > p:nth-of-type(3) { animation-delay: .24s; }
+.hero > p:nth-of-type(n+4) { animation-delay: .36s; }
+.hero > .botao { animation-delay: .48s; }
+
+/* Sobre: texto vem da esquerda, foto da direita */
+.app .sobre p.revela { translate: -40px 0; }
+.app .sobre .foto-sobre.revela { translate: 60px 0; }
+.app .sobre p.revela.visivel, .app .sobre .foto-sobre.revela.visivel { translate: 0 0; }
+.sobre p:nth-of-type(2) { transition-delay: .1s; }
+.sobre p:nth-of-type(3) { transition-delay: .2s; }
+.sobre p:nth-of-type(4) { transition-delay: .3s; }
+
+/* Marcadores da trajetória giram ao aparecer */
+.trilha li::before { transition: rotate .7s .2s, scale .7s .2s cubic-bezier(.3,1.6,.5,1); }
+.trilha li.revela:not(.visivel)::before { scale: 0; rotate: -180deg; }
+
+/* Imagem ampliada */
+.app .overlay { animation: aparecer .3s ease both; }
+.overlay img { animation: ampliar .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes ampliar { from { scale: .85; } }
+
+/* Barra de leitura no topo */
+@supports (animation-timeline: scroll()) {
+  .app::before { content: ''; position: fixed; inset: 0 0 auto; height: 3px; z-index: 8; background: var(--laranja); transform-origin: left; animation: ler linear both; animation-timeline: scroll(); }
+}
+@keyframes ler { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .app::before { display: none; }
+  .app .sobre p.revela, .app .sobre .foto-sobre.revela { translate: 0 0; }
+  .trilha li.revela:not(.visivel)::before { scale: 1; rotate: 12deg; }
+}
+/* Nome em uma linha, com fade in e fade out contínuo */
+.app h1 { font-size: clamp(2rem, 8.5vw, 4.2rem); white-space: nowrap; }
+.app h1 > span:first-child { animation: pulsar 4s ease-in-out 3s infinite; }
+@keyframes pulsar { 50% { opacity: .2; } }
+
+/* Texto do projeto: fade out ao sair, fade in ao entrar */
+.legenda > * { transition: opacity .35s ease; }
+.app .legenda.saindo > * { animation: none; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app .legenda > * { transition: opacity .35s ease !important; }
+}
+
+/* Enquadramento da foto do Sobre mim */
+.app .sobre .foto-sobre { object-position: center 75%; }
+
+/* Ícone do café */
+.app .cafe { display: inline; color: var(--laranja); vertical-align: -3px; font-size: 1.2em; }
+
+/* Celulares pequenos */
+.app { overflow-x: clip; }
+@media (max-width: 400px) {
+  .app nav { gap: 0; padding: 5px; }
+  .app nav a { padding: 4px 6px; font-size: .8rem; }
 }
 `;
