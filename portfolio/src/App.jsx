@@ -664,4 +664,12 @@ section { text-align: center; }
 
 /* Barra de rolagem fina, na cor do site */
 html { scrollbar-width: thin; scrollbar-color: var(--laranja) transparent; }
+
+/* Brilho que atravessa o nome */
+.app h1 > span:first-child {
+  background: linear-gradient(100deg, var(--texto) 40%, var(--laranja) 50%, var(--texto) 60%) 100% 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brilhar 4.5s ease-in-out 2.5s infinite;
+}
+@keyframes brilhar { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
 `;
