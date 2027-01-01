@@ -6,7 +6,7 @@ import { FaJava, FaLinkedin, FaInstagram, FaYoutube, FaEnvelope } from 'react-ic
 import minhaFoto from './assets/foto1.jpeg';
 import fotoSobre from './assets/Jardel.jpeg';
 
-import { FiCoffee } from 'react-icons/fi';
+import { FiCoffee, FiSun, FiMoon } from 'react-icons/fi';
 import p1 from './assets/site.png';
 import p2 from './assets/gerador de css.jpeg';
 import p4 from './assets/StreamVerse.jpeg';
@@ -86,16 +86,19 @@ const Stack = ({ itens }) => (
   </ul>
 );
 
+// Nome digitado letra por letra, com o cursor | piscando no fim
 function Nome() {
   const nome = 'Luiz Jardel :)';
   const [n, setN] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? nome.length : 0
   );
+
   useEffect(() => {
     if (n >= nome.length) return;
-    const t = setTimeout(() => setN(n + 1), n ? 90 : 600);
+    const t = setTimeout(() => setN(n + 1), n === 0 ? 500 : 110);
     return () => clearTimeout(t);
   }, [n]);
+
   return (
     <h1 aria-label="Luiz Jardel">
       <span aria-hidden="true">{nome.slice(0, n)}</span>
@@ -103,6 +106,15 @@ function Nome() {
     </h1>
   );
 }
+
+// Luz que segue o mouse dentro dos cartões
+const brilho = (e) => {
+  const cartao = e.target.closest('.estudo li, .stack li, .contatos a, .roadmap li');
+  if (!cartao) return;
+  const area = cartao.getBoundingClientRect();
+  cartao.style.setProperty('--x', `${e.clientX - area.left}px`);
+  cartao.style.setProperty('--y', `${e.clientY - area.top}px`);
+};
 
 const rotulo = (url) => (url.includes('github.com') ? 'Ver código' : 'Abrir site');
 
@@ -130,7 +142,8 @@ function Carrossel({ ampliar }) {
       }}>
       <div className="destaque">
         {PROJETOS.map(([nome, , , capa], i) => (
-          <img key={nome} src={capa} alt={i === atual ? `Tela do projeto ${nome}` : ''}
+          <img key={nome} decoding="async"
+            src={Math.min(Math.abs(i - atual), total - Math.abs(i - atual)) <= 1 ? capa : undefined} alt={i === atual ? `Tela do projeto ${nome}` : ''}
             className={i === atual ? 'ativa' : i === (atual - 1 + total) % total ? 'antes' : 'depois'} />
         ))}
         <button type="button" className="seta esq" onClick={() => mover(-1)} aria-label="Projeto anterior">‹</button>
@@ -154,7 +167,7 @@ function Carrossel({ ampliar }) {
           const [nome, , , capa] = PROJETOS[indice];
           return (
             <button type="button" key={`${atual}-${nome}`} className="mini" onClick={() => mover(passo)}>
-              <img src={capa} alt="" />
+              <img src={capa} alt="" decoding="async" />
               <span>{nome}</span>
             </button>
           );
@@ -173,7 +186,45 @@ function Carrossel({ ampliar }) {
   );
 }
 
+// Rolagem suave: a página desliza e desacelera depois do giro do mouse
+function useRolagemSuave() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
+    let alvo = window.scrollY;
+    let atual = alvo;
+    let quadro = 0;
+
+    const parar = () => { cancelAnimationFrame(quadro); quadro = 0; };
+    const animar = () => {
+      atual += (alvo - atual) * 0.08; // menor = mais deslizante
+      if (Math.abs(alvo - atual) < 0.5) atual = alvo;
+      window.scrollTo({ top: atual, behavior: 'instant' });
+      quadro = atual === alvo ? 0 : requestAnimationFrame(animar);
+    };
+    const girar = (e) => {
+      if (e.ctrlKey || e.shiftKey) return; // mantém o zoom e a rolagem lateral
+      e.preventDefault();
+      if (!quadro) alvo = atual = window.scrollY;
+      const passo = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const limite = document.documentElement.scrollHeight - window.innerHeight;
+      alvo = Math.max(0, Math.min(limite, alvo + passo));
+      if (!quadro) quadro = requestAnimationFrame(animar);
+    };
+
+    window.addEventListener('wheel', girar, { passive: false });
+    window.addEventListener('pointerdown', parar);
+    window.addEventListener('keydown', parar);
+    return () => {
+      parar();
+      window.removeEventListener('wheel', girar);
+      window.removeEventListener('pointerdown', parar);
+      window.removeEventListener('keydown', parar);
+    };
+  }, []);
+}
+
 export default function App() {
+  useRolagemSuave();
   const [zoom, setZoom] = useState(null);
   const [tema, setTema] = useState(() => {
     try { return localStorage.getItem('tema') || 'escuro'; } catch { return 'escuro'; }
@@ -197,6 +248,16 @@ export default function App() {
     return () => io.disconnect();
   }, []);
 
+  // Marca no menu a seção que está na tela
+  const [ativa, setAtiva] = useState('');
+  useEffect(() => {
+    const io = new IntersectionObserver((itens) => itens.forEach((i) => {
+      if (i.isIntersecting) setAtiva(i.target.id);
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section, .hero').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     if (!zoom) return;
     const fechar = (e) => e.key === 'Escape' && setZoom(null);
@@ -209,14 +270,14 @@ export default function App() {
       <style>{CSS}</style>
 
       <nav aria-label="Seções">
-        {SECOES.map(([id, nome]) => <a key={id} href={`#${id}`}>{nome}</a>)}
+        {SECOES.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={ativa === id ? 'true' : undefined}>{nome}</a>)}
         <button type="button" onClick={() => setTema(tema === 'escuro' ? 'claro' : 'escuro')}
           aria-label={tema === 'escuro' ? 'Mudar para tema branco' : 'Mudar para tema preto'}>
-          {tema === 'escuro' ? '☀️' : '🌙'}
+          {tema === 'escuro' ? <FiSun size={16} aria-hidden="true" /> : <FiMoon size={16} aria-hidden="true" />}
         </button>
       </nav>
 
-      <main>
+      <main onPointerMove={brilho}>
         <header className="hero">
           <div className="retrato"><img src={minhaFoto} alt="Luiz Jardel" /></div>
           <p>Oi! Eu sou o</p>
@@ -503,7 +564,7 @@ section { text-align: center; }
 .app nav button:hover { rotate: 30deg; scale: 1.2; }
 
 /* Abertura em sequência */
-.hero > p, .hero > h1, .hero > .botao { animation: subir .6s ease backwards; }
+.hero > p, .hero > .botao { animation: subir .6s ease backwards; }
 .hero > p:nth-of-type(2) { animation-delay: .12s; }
 .hero > p:nth-of-type(3) { animation-delay: .24s; }
 .hero > p:nth-of-type(n+4) { animation-delay: .36s; }
@@ -538,10 +599,8 @@ section { text-align: center; }
   .app .sobre p.revela, .app .sobre .foto-sobre.revela { translate: 0 0; }
   .trilha li.revela:not(.visivel)::before { scale: 1; rotate: 12deg; }
 }
-/* Nome em uma linha, com fade in e fade out contínuo */
+/* Nome em uma linha */
 .app h1 { font-size: clamp(2rem, 8.5vw, 4.2rem); white-space: nowrap; }
-.app h1 > span:first-child { animation: pulsar 4s ease-in-out 3s infinite; }
-@keyframes pulsar { 50% { opacity: .2; } }
 
 /* Texto do projeto: fade out ao sair, fade in ao entrar */
 .legenda > * { transition: opacity .35s ease; }
@@ -574,4 +633,35 @@ section { text-align: center; }
 @media (max-width: 760px) {
   .destaque { min-height: 580px; }
 }
+
+/* Setas acima da área de texto, para receberem o clique */
+.app .destaque .seta { z-index: 3; }
+
+/* Ícone do botão de tema alinhado */
+.app nav button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; }
+
+/* Seção atual no menu */
+.app nav a[aria-current] { color: var(--laranja); background-size: 70% 2px; }
+
+/* Traço que se desenha sob os títulos */
+.app h2::after { content: ''; display: block; width: 0; height: 3px; margin: 10px auto 0; border-radius: 9px; background: var(--laranja); transition: width .8s .3s cubic-bezier(.2,.7,.2,1); }
+.app h2.visivel::after { width: 56px; }
+.app .sobre h2::after { margin-left: 0; }
+
+/* Luz nos cartões */
+.app .estudo li, .app .stack li, .app .contatos a, .app .roadmap li { background-image: radial-gradient(160px circle at var(--x, -200px) var(--y, -200px), rgba(201,147,87,.22), transparent 70%); }
+.stack svg { transition: scale .3s cubic-bezier(.3,1.6,.5,1); }
+.stack li:hover svg { scale: 1.25; }
+
+/* Certificados entram em sequência */
+.certs li:nth-child(even) { transition-delay: .12s; }
+
+/* Cursor personalizado (só com mouse) */
+@media (pointer: fine) {
+  html, .app { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M4 3l19 9-8.5 2.5L11 23z' fill='%23c99357' stroke='%2319130f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto; }
+  .app a, .app button:not(.overlay), .app .mini, .app .certs button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M4 3l19 9-8.5 2.5L11 23z' fill='%23ffe3c2' stroke='%2319130f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer; }
+}
+
+/* Barra de rolagem fina, na cor do site */
+html { scrollbar-width: thin; scrollbar-color: var(--laranja) transparent; }
 `;
