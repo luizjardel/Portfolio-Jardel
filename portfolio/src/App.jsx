@@ -9,7 +9,9 @@ import fotoSobre from './assets/Jardel.jpeg';
 import { FiCoffee } from 'react-icons/fi';
 import p1 from './assets/site.png';
 import p2 from './assets/gerador de css.jpeg';
-import p4 from './assets/Sistema de Agendamento.png';
+import p4 from './assets/StreamVerse.jpeg';
+import p10 from './assets/ClinicFlow_Grafico.jpeg';
+import p9 from './assets/SEGURAI1.jpeg';
 import p5 from './assets/Almoxarifado.jpeg';
 import p6 from './assets/I.A.jpeg';
 import p7 from './assets/Bot Vagas.png';
@@ -47,12 +49,14 @@ const TRAJETORIA = [
 ];
 
 const PROJETOS = [
-  ['Almoxarifado compartilhado', 'Hackathon em equipe. Fiz o CRUD de produtos e os módulos de pedidos e transferências.', 'Java, Spring Boot, PostgreSQL, Docker', p5, 'https://github.com/AlissonGCosta/Almoxarifado-Compartilhado'],
+  ['ClinicFlow', 'Sistema administrativo para clínicas, com login por perfil, gestão de pacientes, médicos e agendamentos, e painel de indicadores.', 'Front-end: React · Back-end: Java 21, Spring Boot, Spring Security, JWT, PostgreSQL, Flyway, Docker', p10, 'https://clinicflow-web.devluizjardel.workers.dev/login', 'https://github.com/luizjardel/clinicflow-api', 'demo@clinicflow.com · senha: ClinicDemo2026'],
+  ['Segura Aí', 'Projeto de hackathon. Primeiros socorros digitais após golpes (Pix, senha, WhatsApp), com um passo por tela e relato pronto para o banco e o B.O.', 'Front-end: Next.js, React · Back-end: NestJS, Prisma, PostgreSQL · I.A da Anthropic', p9, 'https://migueleustaquio1797022347792.1000105.meusitehostgator.com.br/', 'https://github.com/Hackatudos/segurai-backend'],
+  ['Almoxarifado compartilhado', 'Hackathon em equipe. Fiz o CRUD de produtos e os módulos de pedidos e transferências.', 'Front-end: React · Back-end: Java, Spring Boot, PostgreSQL, Docker', p5, 'https://almoxarifado-compartilhado-front.onrender.com/', 'https://github.com/AlissonGCosta/Almoxarifado-Compartilhado', 'Admin@email.com · senha: teste12345'],
   ['Agente de I.A para auditoria de código', 'Agente local que revisa código e aponta vulnerabilidades, sem APIs pagas.', 'Python, CrewAI, Ollama', p8, 'https://github.com/luizjardel/local-ai-code-reviewer'],
   ['Bot de vagas no Telegram', 'Envia vagas de tecnologia automaticamente pelo Telegram.', 'Python, Telegram Bot API', p7, 'https://github.com/luizjardel/vacancy-monitor'],
   ['Chatbot de texto com I.A', 'Testes de integração de modelos de linguagem em uma aplicação Java.', 'Java, Spring AI, Ollama', p6, 'https://github.com/luizjardel/dio-spring-boot-learning-track'],
   ['Loja de suplementos', 'Meu primeiro projeto para um cliente real.', 'HTML, CSS, JavaScript', p1, 'https://github.com/luizjardel/TITANS-LIFE'],
-  ['Sistema de agendamento', 'Cadastro de usuários e gerenciamento de eventos com banco de dados.', 'Java, Spring Boot, SQL', p4],
+  ['StreamVerse', 'Plataforma de streaming de filmes e séries.', 'Front-end: React · Back-end: Java, Spring Boot, Spring Security, PostgreSQL, Docker', p4, 'https://streamverse-front.devluizjardel.workers.dev/', 'https://github.com/luizjardel/streamverse-backend'],
   ['Gerador de CSS com I.A', 'Gera código CSS a partir das instruções do usuário.', 'HTML, CSS, JavaScript', p2, 'https://gerador-de-css.onrender.com']
 ];
 
@@ -68,7 +72,7 @@ const CERTIFICADOS = [
 ];
 
 const CONTATOS = [
-  ['E-mail', 'luizjardel13@gmail.com', 'mailto:devluizjardel@gmail.com', FaEnvelope],
+  ['E-mail', 'devluizjardel@gmail.com', 'mailto:devluizjardel@gmail.com', FaEnvelope],
   ['LinkedIn', 'luiz-jardel', 'https://www.linkedin.com/in/luiz-jardel/', FaLinkedin],
   ['YouTube', '@devjardel', 'https://www.youtube.com/@devjardel', FaYoutube],
   ['Instagram', '@dev.jardel', 'https://www.instagram.com/dev.jardel/', FaInstagram]
@@ -116,7 +120,7 @@ function Carrossel({ ampliar }) {
     }, 350);
   };
   const mover = (passo) => ir((atual + passo + total) % total);
-  const [titulo, desc, tec, img, url] = PROJETOS[atual];
+  const [titulo, desc, tec, img, url, codigo, acesso] = PROJETOS[atual];
 
   return (
     <div className="carrossel" role="region" aria-label="Carrossel de projetos"
@@ -135,8 +139,10 @@ function Carrossel({ ampliar }) {
           <h3>{titulo}</h3>
           <p>{desc}</p>
           <p className="tecs">{tec}</p>
+          {acesso && <p className="tecs">Acesso de teste: {acesso}</p>}
           <div className="acoes">
             {url && <a href={url} target="_blank" rel="noreferrer">{rotulo(url)}</a>}
+            {codigo && <a href={codigo} target="_blank" rel="noreferrer">Ver código</a>}
             <button type="button" onClick={() => ampliar(img)}>Ampliar imagem</button>
           </div>
         </div>
@@ -562,5 +568,10 @@ section { text-align: center; }
 .app .stack:has(li:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 420px) {
   .app .stack:has(li:nth-child(5)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Cards com tecnologias e acesso precisam de mais altura no celular */
+@media (max-width: 760px) {
+  .destaque { min-height: 580px; }
 }
 `;
